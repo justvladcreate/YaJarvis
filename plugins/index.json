@@ -41,8 +41,8 @@
       "category": "home",
       "types": ["home"],
       "name": "Home Assistant",
-      "version": "1.2.7",
-      "size": 1513052,
+      "version": "1.2.8",
+      "size": 1522417,
       "icon": "home",
       "description": "Управление устройствами Home Assistant и уборка выбранных комнат.",
       "min_core": "0.10.0"
@@ -65,8 +65,8 @@
       "category": "home",
       "types": ["home"],
       "name": "Яндекс Умный дом",
-      "version": "1.2.0",
-      "size": 12630,
+      "version": "1.2.1",
+      "size": 14142,
       "icon": "home",
       "description": "Управление Яндекс Умным домом и чтение показаний устройств с единицами и временем обновления.",
       "min_core": "0.10.0"
@@ -77,8 +77,8 @@
       "category": "home",
       "types": ["home"],
       "name": "Smart Life",
-      "version": "1.0.2",
-      "size": 1338213,
+      "version": "1.0.3",
+      "size": 1336225,
       "icon": "home",
       "description": "Устройства и команды Smart Life (Tuya) через облако и домашнюю сеть.",
       "min_core": "0.10.0"
@@ -101,10 +101,10 @@
       "category": "system",
       "types": ["network"],
       "name": "VPN",
-      "version": "0.5.0",
-      "size": 1478127,
+      "version": "0.6.0",
+      "size": 1809292,
       "icon": "shield",
-      "description": "Подключение через WireGuard, AmneziaWG, VLESS, SOCKS5, HTTP или HTTPS для выбранных сервисов.",
+      "description": "Подключение через WireGuard, AmneziaWG, VLESS, Hysteria2, SOCKS5, HTTP или HTTPS для выбранных сервисов.",
       "min_core": "0.10.0"
     },
     {
@@ -113,11 +113,11 @@
       "category": "media",
       "types": ["music"],
       "name": "YouTube",
-      "version": "1.1.20",
-      "size": 2243530,
+      "version": "1.1.22",
+      "size": 2424760,
       "icon": "music",
       "description": "Поиск и воспроизведение YouTube, очередь, история, лайки, плейлисты, вход в аккаунт и пропуск рекламы через SponsorBlock.",
-      "min_core": "0.10.0"
+      "min_core": "0.11.10"
     },
     {
       "id": "yandex-music",
@@ -125,8 +125,8 @@
       "category": "media",
       "types": ["music"],
       "name": "Яндекс Музыка",
-      "version": "1.1.6",
-      "size": 26033,
+      "version": "1.1.7",
+      "size": 48178,
       "icon": "music",
       "description": "Поиск треков, «Моя волна», «Мне нравится» и плейлисты Яндекс Музыки напрямую без Алисы. Несколько аккаунтов.",
       "min_core": "0.11.3"
@@ -137,8 +137,8 @@
       "category": "system",
       "types": ["wake"],
       "name": "Обучение слова",
-      "version": "1.5.0",
-      "size": 1410703,
+      "version": "1.6.0",
+      "size": 1419220,
       "icon": "mic",
       "description": "Смена фразы активации, голосовая и ручная разметка срабатываний, обучение и экспорт примеров.",
       "min_core": "0.10.0"
