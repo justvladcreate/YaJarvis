@@ -1732,7 +1732,17 @@ async fn start_at_destination(app: &App, text: &str) -> ResultMsg<String> {
         return Ok(MUSIC_ON.into());
     }
     let source = (query == "моя волна").then_some("yandex-music");
-    let reply = music.play_with_source(host, query, source, false).await;
+    // Локальный путь multiroom тоже должен передавать голос говорящего: по нему
+    // музыкальный плагин выбирает аккаунт (например, «Моя волна» у Кати, а не у владельца).
+    let speaker = app.engine.tools
+        .wait_session_speaker(std::time::Duration::from_millis(600))
+        .await;
+    let opts = crate::music::MusicPlayOpts {
+        source,
+        speaker: speaker.as_ref(),
+        ..Default::default()
+    };
+    let reply = music.play_with_options(host, query, opts, false).await;
     if reply.starts_with("Не получилось") { Err(reply) } else { Ok(reply) }
 }
 
