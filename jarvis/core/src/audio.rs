@@ -1663,6 +1663,8 @@ mod tests {
     #[test]
     fn preview_drain_checks_the_player_exit_even_after_accepting_all_pcm() {
         use std::{fs, os::unix::fs::PermissionsExt, time::Duration};
+        // Тесты audio_tap уводят голос на чужую колонку: тогда свой плеер не запустится.
+        let _route = crate::audio_tap::TEST_LOCK.blocking_lock();
         let dir = std::env::temp_dir().join(format!("jarvis-pcm-{}", crate::settings::rand_hex(6)));
         fs::create_dir(&dir).unwrap();
         let helper = dir.join("mini1-pcm");
@@ -1686,6 +1688,7 @@ mod tests {
     #[test]
     fn wait_released_waits_for_interrupted_child_and_playing_tracks_pump_exit() {
         use std::{fs, os::unix::fs::PermissionsExt, time::{Duration, Instant}};
+        let _route = crate::audio_tap::TEST_LOCK.blocking_lock();
         let dir = std::env::temp_dir().join(format!("jarvis-pcm-rel-{}", crate::settings::rand_hex(6)));
         fs::create_dir(&dir).unwrap();
         let helper = dir.join("mini1-pcm");
@@ -1729,6 +1732,7 @@ mod tests {
     #[test]
     fn music_does_not_cut_the_phrase_that_announces_it() {
         use std::{fs, os::unix::fs::PermissionsExt};
+        let _route = crate::audio_tap::TEST_LOCK.blocking_lock();
         let dir = std::env::temp_dir().join(format!("jarvis-pcm-way-{}", crate::settings::rand_hex(6)));
         fs::create_dir(&dir).unwrap();
         let helper = dir.join("mini1-pcm");
