@@ -1080,9 +1080,12 @@ pub(super) mod tests {
         assert_eq!(published_sum(&plugin("dice", "1.1.6", "lua"), &known), None);
         assert_eq!(published_sum(&plugin("yandex-music", "1.1.6", "rust"), &known), None);
         // Правленый архив с тем же именем и версией: сумма другая, поэтому он идёт как плагин из файла.
-        let changed = make_zip(&[("plugin.json", r#"{"id":"yandex-music","version":"1.1.6"}"#)]);
-        assert_ne!(published_sum(&plugin("yandex-music", "1.1.6", "lua"), KNOWN_SUMS), Some(digest(&changed)));
-        assert!(published_sum(&plugin("yandex-music", "1.1.6", "lua"), KNOWN_SUMS).is_some());
+        // Версию берём из самого списка, чтобы проверка не ломалась с каждым выпуском плагина.
+        let (current, _) = KNOWN_SUMS.lines().find_map(|line| line.split_once("  yandex-music/")?.1.split_once('/')).unwrap();
+        let changed = make_zip(&[("plugin.json", &format!(r#"{{"id":"yandex-music","version":"{current}"}}"#))]);
+        let sum = published_sum(&plugin("yandex-music", current, "lua"), KNOWN_SUMS);
+        assert!(sum.is_some());
+        assert_ne!(sum, Some(digest(&changed)));
     }
 
     fn owner_host() -> (Arc<Host>, std::path::PathBuf) {
